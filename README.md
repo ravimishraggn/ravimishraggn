@@ -1,4 +1,4 @@
-# Ravi Chandra Mishra — AI Platform Architect
+# Ravi Chandra Mishra — Agentic AI Architect
 
 > **Engineering Lead & AI Architect** · 15+ years · Capital Markets · FinTech · Healthcare  
 > S&P Global · Noida, India · [LinkedIn](https://linkedin.com/in/ravi-chandra-mishra)
