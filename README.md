@@ -1,9 +1,17 @@
-# Ravi Chandra Mishra — Principal AI Architect
+# Ravi Chandra Mishra — Principal AI Architect, BFSI and Regulated Industries
 
-> **Enterprise AI Architecture & Innovation for BFSI** · 15+ years · Banking · Capital Markets · FinTech · Healthcare
-> A large US bank · India · [LinkedIn](https://linkedin.com/in/ravi-chandra-mishra)
+I design governed agentic AI for regulated industries: agent identity, MCP tool governance, evaluation and audit evidence. I publish papers, runnable code and acceptance tests.
 
-I own enterprise AI architecture and innovation for a large bank in BFSI (Banking, Financial Services & Insurance) — setting the **North Star target architecture** that thousands of engineers build against, and turning AI ambition into measured business outcomes: ROI, productivity, and enterprise transformation.
+> Personal research. Views are my own. Public sources and synthetic data only.
+
+15+ years across banking, capital markets, FinTech and healthcare · [LinkedIn](https://linkedin.com/in/ravi-chandra-mishra)
+
+## Governed Agent Identity + Governed Agent Acceptance Tests (GAAT)
+
+- [**governed-agent-identity**](https://github.com/ravimishraggn/governed-agent-identity) — runnable proof on synthetic data: agent identity, signed bounded mandates, consume-on-dispatch, UNKNOWN on timeout, reconcile instead of retry, and measured revocation. **25 tests.**
+  - **Correction, stated openly:** the first version had a late-commit double-payment flaw — a payment that timed out before commit could be treated as failed, paid again under a new mandate, and then commit late. The fix keeps a mandate **UNKNOWN until the gateway confirms a final outcome** (pending, or no receipt yet, is not failed) and allows only **one live mandate per required business reference** (for example, an invoice) while it is issued, dispatched, UNKNOWN or settled; a new mandate is allowed only after a confirmed final failure.
+- [**Governed Agent Acceptance Tests (GAAT) v0.2**](https://ravimishraggn.github.io/acceptance-tests/) — **38 tests** across identity and delegation, mandate and payment safety, revocation, MCP tool admission, and audit and evidence. **18 proved in code, 20 specified**, including GAAT-38 (late-commit double payment).
+- Papers: [Agent Identity Is the New IAM](https://ravimishraggn.github.io/papers/agent-identity-is-the-new-iam.html) · [MCP in the Regulated Enterprise: Tool Governance at Scale](https://ravimishraggn.github.io/papers/mcp-tool-governance.html) (companion gateway proof build planned, not yet published)
 
 My signature thesis is **Governed Autonomy**: how enterprises let AI agents act, safely, at scale.
 *Autonomy with accountability.*
@@ -13,33 +21,33 @@ My signature thesis is **Governed Autonomy**: how enterprises let AI agents act,
 | **Identity** | Every agent a first-class, revocable identity; authority only narrows by delegation |
 | **Policy** | Deterministic controls outside the model; approvals by risk tier |
 | **Platform** | Reusable gateways, tools and knowledge so teams ship safely by default |
-| **Proof** | Evals, audit trails and ROI accounting — autonomy earns trust with evidence |
+| **Proof** | Evals, audit trails and evidence — autonomy earns trust with evidence |
 
 ---
 
-## 🎯 What I Own
+## What I work on
 
-- **North Star AI Architecture** — target-state blueprint for agentic AI, platforms, data and governance across the enterprise
-- **AI Innovation** — evaluating emerging AI early, running the experiments that matter, and scaling what proves value
-- **AI Governance & Safety** — agent identity, guardrails, auditability and risk controls fit for regulated BFSI
-- **Reusable Platforms** — shared AI capabilities so use-case teams ship in weeks, not quarters
-- **Architecture Advisory** — guiding product and engineering teams to solutions that deliver ROI, not demos
+- **Agent identity and mandates** — first-class, revocable agent identity; signed bounded mandates; delegation that only narrows; tested time-to-revoke
+- **MCP tool governance** — tool admission contracts binding exact definition hash, scopes, data classes, egress, cost ceiling and owner; approval that expires on definition change
+- **Evaluation and audit evidence** — acceptance tests stated up front, edge cases named, evidence a reviewer can re-run
+- **Knowledge and retrieval architecture** — advanced RAG, GraphRAG and hybrid search patterns for regulated settings
+- **LLM gateway and platform patterns** — routing, cost governance, observability and reusable platform thinking
 
-**Domain depth:** BFSI is my home ground — banking, capital markets and FinTech, with healthcare as a second regulated domain. I speak both languages: technology architecture and the business/regulatory reality it must survive in — risk, compliance, audit and ROI.
+**Domain focus:** BFSI — banking, capital markets and FinTech — with healthcare as a second regulated domain. The design questions I work on must survive risk, compliance, audit and cost scrutiny: *who authorised this, what limits applied, how is it revoked, and what evidence remains?*
 
-> Company work stays confidential. The public repositories here are demonstration artefacts — they show my thinking process, architecture decision records, coding patterns and enablement approach on synthetic problems.
+> The public repositories here are demonstration artefacts on synthetic problems — they show my thinking process, architecture decision records, coding patterns and enablement approach.
 
-## 🏗️ Enterprise AI Platforms Built · Production · Regulated Financial Services
+## Architecture blueprints and prototypes
 
-| Platform | Stack | Impact |
+| Artefact | Stack | What it shows |
 |---|---|---|
-| [**Enterprise AI Operating Platform**](https://github.com/ravimishraggn/AI-OPERATING-PLATFORM-BLUEPRINT) | Model Gateway · Control Plane · LLMOps · MLflow · AI Observability | 30% LLM cost reduction |
-| [**Knowledge Intelligence Platform**](https://github.com/ravimishraggn/AI-KNOWLEDGE-PLATFORM) | Advanced RAG · GraphRAG · Hybrid Search · Knowledge Graph · LlamaIndex | <2s P95 · 50K+ docs |
-| [**AI Governance Platform**](https://github.com/ravimishraggn/AI-GOVERNANCE-PLATFORM) | EU AI Act · NIST AI RMF · Guardrails · Kill Switch · Drift Detection · Audit Trails | Regulated FS compliant |
-| **Enterprise MCP Agentic Platform** | MCP · A2A · LangGraph · AWS Bedrock · Azure OpenAI · Human-in-the-Loop | Among the first in regulated FS |
-| [**LLM Fine-Tuning Platform**](https://github.com/ravimishraggn/LLM-FINETUNING) | LoRA · QLoRA · PEFT · Hugging Face · PyTorch | Full model versioning |
+| [**Enterprise AI Operating Platform**](https://github.com/ravimishraggn/AI-OPERATING-PLATFORM-BLUEPRINT) | Model Gateway · Control Plane · LLMOps · MLflow · AI Observability | Operating-platform blueprint: gateway, control-plane and observability design |
+| [**Knowledge Intelligence Platform**](https://github.com/ravimishraggn/AI-KNOWLEDGE-PLATFORM) | Advanced RAG · GraphRAG · Hybrid Search · Knowledge Graph · LlamaIndex | Knowledge-platform prototype: retrieval and graph design |
+| [**AI Governance Platform**](https://github.com/ravimishraggn/AI-GOVERNANCE-PLATFORM) | EU AI Act · NIST AI RMF · Guardrails · Kill Switch · Drift Detection · Audit Trails | Governance blueprint: controls, kill switch and audit-trail design |
+| **Enterprise MCP Agentic Platform** | MCP · A2A · LangGraph · AWS Bedrock · Azure OpenAI · Human-in-the-Loop | Agentic-platform prototype design: MCP/A2A orchestration with human-in-the-loop |
+| [**LLM Fine-Tuning Platform**](https://github.com/ravimishraggn/LLM-FINETUNING) | LoRA · QLoRA · PEFT · Hugging Face · PyTorch | Fine-tuning prototype: training and model-versioning design |
 
-## 🤖 Core Stack
+## Core Stack
 
 ```
 Agentic AI    │ MCP · A2A · LangGraph · LangChain · LlamaIndex
@@ -50,26 +58,17 @@ Governance    │ Agent Identity · EU AI Act · NIST AI RMF · Guardrails · Ki
 Platform      │ C# · Python · FastAPI · Kafka · Kubernetes · Event-Driven Architecture
 ```
 
-## 📌 Track Record
+## Operating Principles
 
-- 🏆 **$2.7M** business value delivered through enterprise AI platforms
-- 🌍 Among the world's first **enterprise MCP deployments** in regulated financial services
-- 👥 Built & scaled a **~15-engineer team** across EU, UK and USA — 2 senior promotions
-- ⚡ **35% performance improvement** + 25% infrastructure cost reduction
-- 📄 **2 Innovation Disclosures** filed — Healthcare Imaging Platforms (Siemens)
-- 🎓 **University Topper** — 1st Rank, B.Tech IT, Uttarakhand Technical University
-
-## 🧭 Operating Principles
-
-- **ROI or it doesn't ship** — every AI initiative ties to savings, revenue, risk reduction or productivity
-- **Platforms over projects** — build once, reuse across the enterprise
+- **Evidence or it doesn't ship** — every control pairs with the failure case and acceptance test that would break it
+- **Platforms over projects** — reusable patterns and gateways over one-off builds
 - **Governance by design** — identity, authorization and audit built in, not bolted on
 - **Early, not hype** — adopt emerging AI when evidence says it changes outcomes
 
-## 🔭 Direction
+## Direction
 
-Building toward **Chief AI Architect / Distinguished Architect** scope: enterprise AI strategy, agentic platform architecture, and AI governance at global scale — in BFSI (banks, capital markets, FinTech, insurance GCCs) and AI-native organisations.
+Continuing to publish papers, runnable proof and acceptance tests on governed agentic AI for BFSI and regulated industries — agent identity, MCP tool governance, evaluation and audit evidence.
 
 ---
 
-*Large US bank (current) · S&P Global · Optum UnitedHealth · Sapient · Siemens*
+*Personal research. Views are my own. Public sources and synthetic data only.*
